@@ -1,0 +1,21 @@
+# 从零训练，再与初始模型换边对战。路径相对于仓库根目录。
+device: cpu                 # 单张 NVIDIA 显卡可改成 cuda
+decks: harold-cthun        # 昭示克苏恩术 #1 和 #2
+out: runs/demo              # 每次运行请用新的目录
+init: null                  # null 为随机初始化，也可指定兼容的 .pt 文件
+
+ppo:
+  iterations: 1
+  rollout_seeds: 2          # 每个种子两局
+  workers: 2
+  rollout_procs: 1
+  encode_procs: 0
+  update_epochs: 1
+
+evaluation:
+  first: 7300000
+  seeds: 2
+  workers: 2
+  procs: 1
+  rollout_k: 1
+  lethal_ms: 0

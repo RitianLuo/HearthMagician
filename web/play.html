@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HearthMagician</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a1523;
+        --panel: #101e31;
+        --line: #2b4259;
+        --text: #f0f5fb;
+        --dim: #adc0d1;
+        --acc: #ffd58c;
+        --me: #69d9e4;
+        --ai: #ff9985;
+        --ok: #68edb2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          14px/1.4 "Microsoft YaHei",
+          system-ui,
+          sans-serif;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 294px;
+        grid-template-rows: auto 1fr;
+        height: 100vh;
+        overflow: hidden;
+      }
+      #top {
+        grid-column: 1/3;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 14px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+      #top select {
+        background: #30343d;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 4px;
+      }
+      #status {
+        margin-left: auto;
+        color: var(--acc);
+      }
+      #main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+      }
+      #board {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 10px 16px;
+        overflow: auto;
+      }
+      .side {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .side.top {
+        flex-direction: column-reverse;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        min-height: 34px;
+        flex-wrap: wrap;
+      }
+      .hero {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background: #2a2e36;
+        flex-wrap: wrap;
+      }
+      .hero b {
+        font-size: 16px;
+        white-space: nowrap;
+      }
+      .me .hero {
+        border-left: 4px solid var(--me);
+      }
+      .ai .hero {
+        border-left: 4px solid var(--ai);
+      }
+      .stat {
+        color: var(--dim);
+        white-space: nowrap;
+      }
+      .stat em {
+        color: var(--text);
+        font-style: normal;
+        font-weight: bold;
+      }
+      .c {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #30343d;
+        padding: 4px 7px;
+        white-space: nowrap;
+        font-size: 13px;
+        user-select: none;
+      }
+      .c .cost {
+        display: inline-block;
+        min-width: 18px;
+        text-align: center;
+        background: #2f6fd6;
+        border-radius: 9px;
+        color: #fff;
+        font-size: 12px;
+        margin-right: 4px;
+      }
+      .c .ah {
+        margin-left: 6px;
+        color: var(--acc);
+        font-weight: bold;
+      }
+      .c .tg {
+        margin-left: 4px;
+        color: #7fd17f;
+        font-size: 11px;
+      }
+      .c.back {
+        background: repeating-linear-gradient(45deg, #4a3a2a, #4a3a2a 4px, #3d3023 4px, #3d3023 8px);
+        color: #bfa27a;
+        min-width: 34px;
+        text-align: center;
+      }
+      .minion {
+        padding: 8px 10px;
+        background: #363b46;
+        font-size: 14px;
+      }
+      .used {
+        opacity: 0.5;
+      }
+      .can {
+        outline: 2px solid var(--ok);
+        box-shadow: 0 0 8px var(--ok);
+        cursor: pointer;
+      }
+      .sel {
+        outline: 2px solid var(--acc);
+        box-shadow: 0 0 10px var(--acc);
+      }
+      .tgt {
+        outline: 2px solid #e05050;
+        box-shadow: 0 0 10px #e05050;
+        cursor: crosshair;
+      }
+      .src {
+        outline: 2px solid var(--acc);
+        box-shadow: 0 0 8px var(--acc);
+      }
+      .hit {
+        outline: 2px dashed #e05050;
+      }
+      .lbl {
+        color: var(--dim);
+        font-size: 12px;
+        width: 34px;
+      }
+      #mid {
+        text-align: center;
+        padding: 8px;
+        border-top: 1px dashed var(--line);
+        border-bottom: 1px dashed var(--line);
+        margin: 6px 0;
+        min-height: 64px;
+      }
+      #mid .act {
+        font-size: 16px;
+      }
+      #mid .opts {
+        margin-top: 6px;
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      #mid .opts .c {
+        cursor: pointer;
+        padding: 8px 10px;
+      }
+      #mid .opts .c.off {
+        text-decoration: line-through;
+        opacity: 0.55;
+      }
+      #ctrl {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 8px 16px;
+        background: var(--panel);
+        border-top: 1px solid var(--line);
+      }
+      button {
+        background: #353a45;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 5px 12px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      button:hover:not(:disabled) {
+        background: #404653;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      #end {
+        background: #5a4a1e;
+        border-color: var(--acc);
+        font-weight: bold;
+      }
+      #log {
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      h3 {
+        margin: 10px 12px 6px;
+        font-size: 13px;
+        color: var(--dim);
+        font-weight: normal;
+      }
+      #elist {
+        overflow: auto;
+        flex: 1;
+        min-height: 0;
+      }
+      #raw {
+        max-height: 32vh;
+        overflow: auto;
+        border-top: 1px solid var(--line);
+      }
+      .e {
+        padding: 4px 10px;
+        border-bottom: 1px solid #2d3139;
+        font-size: 13px;
+      }
+      .e.raw {
+        cursor: pointer;
+        color: var(--dim);
+        font-size: 12px;
+      }
+      .e.raw:hover {
+        background: #2c3038;
+        color: var(--text);
+      }
+      .turn {
+        padding: 4px 10px;
+        background: #20232a;
+        color: var(--acc);
+        font-size: 12px;
+      }
+      .wme {
+        color: var(--me);
+      }
+      .wai {
+        color: var(--ai);
+      }
+      #tip {
+        position: fixed;
+        pointer-events: none;
+        display: none;
+        z-index: 9;
+        filter: drop-shadow(0 6px 16px #000);
+      }
+      #tip img {
+        width: 240px;
+        display: block;
+      }
+      #tip div {
+        background: #111;
+        border: 1px solid var(--line);
+        padding: 8px;
+        max-width: 260px;
+        border-radius: 6px;
+      }
+      .gift {
+        margin-left: 5px;
+        color: #c58cff;
+        font-size: 11px;
+        border: 1px solid #6b4a8f;
+        border-radius: 4px;
+        padding: 0 3px;
+      }
+      .prog {
+        margin-left: 5px;
+        color: #ffd77a;
+        font-size: 11px;
+        border: 1px solid #8f7a4a;
+        border-radius: 4px;
+        padding: 0 3px;
+      }
+      .c.powered {
+        box-shadow:
+          0 0 10px #ffcc33,
+          inset 0 0 6px #ffcc33;
+        border-color: #ffcc33;
+      }
+      .part {
+        margin-left: 5px;
+        color: #8fd0ff;
+        font-size: 11px;
+        border: 1px solid #3f6a8a;
+        border-radius: 4px;
+        padding: 0 3px;
+      }
+      .ab {
+        margin-left: 4px;
+        color: var(--dim);
+        font-size: 11px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 3px;
+      }
+      .ab.on {
+        color: #1b1d22;
+        background: var(--acc);
+        border-color: var(--acc);
+      }
+      .gap {
+        align-self: stretch;
+        min-width: 26px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px dashed var(--acc);
+        border-radius: 6px;
+        color: var(--acc);
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .gap:hover {
+        background: #5a4a1e;
+      }
+      .cast {
+        color: var(--dim);
+        padding-left: 22px;
+      }
+      #log [data-id] {
+        border-bottom: 1px dotted var(--dim);
+      }
+
+      #top {
+        padding: 10px 16px;
+        gap: 8px;
+      }
+      #top label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--dim);
+        font-size: 13px;
+      }
+      #top select {
+        max-width: 214px;
+        padding: 6px 8px;
+      }
+      #brand {
+        font:
+          italic bold 18px Georgia,
+          serif;
+        color: var(--acc);
+        margin-right: 6px;
+      }
+      #top select,
+      button,
+      .c {
+        background: #192e44;
+        border-color: #375069;
+      }
+      #new,
+      #mullok,
+      #start,
+      #end:not(:disabled) {
+        background: var(--acc);
+        color: #122136;
+        border: 0;
+        font-weight: 650;
+        padding: 7px 16px;
+      }
+      #start {
+        font-size: 15px;
+        padding: 11px 26px;
+      }
+      #new:hover,
+      #mullok:hover,
+      #start:hover,
+      #end:not(:disabled):hover {
+        background: #ffedc6;
+      }
+      #intro {
+        width: min(94%, 800px);
+        margin: auto;
+        text-align: center;
+        padding: 18px 0;
+      }
+      #intro img {
+        width: 100%;
+        border: 1px solid #38516a;
+        border-radius: 14px;
+      }
+      #intro p {
+        font-size: 15px;
+        color: var(--dim);
+        margin: 16px 0;
+      }
+      #intro h2 {
+        margin: 18px 0 0;
+        font-size: 24px;
+      }
+      #board {
+        background: radial-gradient(ellipse at 48% 46%, #152d42, #091421 80%);
+      }
+      #status {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      #artButton {
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .hero {
+        background: #14273c;
+      }
+      .turn {
+        background: #192e44;
+      }
+      .side {
+        gap: 12px;
+      }
+      #mid {
+        border-color: #435971;
+        padding: 12px;
+      }
+      #log h3 {
+        font-weight: bold;
+        color: #d7e9f4;
+      }
+      #elist:empty:after {
+        content: attr(data-empty);
+        display: block;
+        margin: 10px 12px;
+        font-size: 13px;
+        color: var(--dim);
+      }
+      #tip div {
+        line-height: 1.55;
+        background: #0b1829;
+        padding: 13px;
+        border-color: #52748b;
+        overflow-wrap: anywhere;
+      }
+      #tip img {
+        max-height: 52vh;
+        object-fit: contain;
+      }
+      #tip b {
+        color: var(--acc);
+      }
+      #hint {
+        color: var(--dim);
+        flex: 1;
+      }
+      .opts {
+        flex-wrap: wrap;
+      }
+      .lbl {
+        min-width: 45px;
+      }
+      .c {
+        padding: 6px 9px;
+      }
+      .c.can:hover {
+        background: #204d50;
+      }
+      .c.tgt:hover {
+        background: #6d3542;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--me);
+      }
+      @media (max-width: 930px) {
+        body {
+          height: auto;
+          min-height: 100dvh;
+          display: flex;
+          flex-direction: column;
+          overflow: auto;
+        }
+        #main {
+          flex: 1;
+        }
+        #board {
+          overflow: visible;
+        }
+        #log {
+          border-top: 1px solid var(--line);
+          min-height: 135px;
+        }
+        #elist {
+          flex: auto;
+          max-height: 150px;
+        }
+        #ctrl {
+          flex-wrap: wrap;
+          position: sticky;
+          bottom: 0;
+          z-index: 2;
+        }
+        #top select {
+          max-width: 150px;
+        }
+        #hint {
+          min-width: 140px;
+        }
+        #top {
+          padding: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="top">
+      <span id="brand">HearthMagician</span>
+      <label
+        ><span id="myLabel"></span
+        ><select id="deck"></select
+      ></label>
+      <label
+        ><span id="theirLabel"></span
+        ><select id="aideck"></select
+      ></label>
+      <select id="seat"></select>
+      <label><span id="difficultyLabel"></span><select id="difficulty"></select></label>
+      <button id="new" disabled></button><button id="concede" disabled></button>
+      <span id="status"></span>
+      <label id="artButton"
+        ><span id="artLabel"></span><input id="art" type="file" hidden webkitdirectory multiple
+      /></label>
+      <select id="language" aria-label="Language">
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <main id="main">
+      <div id="board">
+        <div id="intro">
+          <img src="/banner.webp" alt="HearthMagician" />
+          <h2 id="welcome"></h2>
+          <p id="description"></p>
+          <button id="start" disabled></button>
+        </div>
+      </div>
+      <div id="ctrl">
+        <span id="hint"></span><button id="cancel"></button><button id="end" disabled></button>
+      </div>
+    </main>
+    <aside id="log">
+      <h3 id="history"></h3>
+      <div id="elist"></div>
+      <h3 id="actions"></h3>
+      <div id="raw"></div>
+    </aside>
+    <div id="tip"></div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const params = new URLSearchParams(location.search);
+      const lang =
+        params.get("lang") ||
+        localStorage.getItem("hm-language") ||
+        (navigator.language.startsWith("zh") ? "zh" : "en");
+      const tr = (zh, en) => (lang === "zh" ? zh : en);
+      document.documentElement.lang = tr("zh-CN", "en");
+      $("language").value = lang;
+      $("language").onchange = (e) => {
+        localStorage.setItem("hm-language", e.target.value);
+        const url = new URL(location.href);
+        url.searchParams.set("lang", e.target.value);
+        for (const name of ["deck", "aideck", "seat", "difficulty"]) url.searchParams.set(name, $(name).value);
+        location.replace(url);
+      };
+      const labels = {
+        myLabel: ["我的套牌", "Your deck"],
+        theirLabel: ["AI 套牌", "AI deck"],
+        difficultyLabel: ["难度", "Difficulty"],
+        new: ["新对局", "New game"],
+        concede: ["认输", "Concede"],
+        welcome: ["挑战你的模型", "Play against your model"],
+        start: ["开始对战", "Start game"],
+        hint: [
+          "点绿框选择动作，再点红框选择目标。右键取消。",
+          "Select a green card, then a red target. Right-click to cancel.",
+        ],
+        cancel: ["取消选择", "Cancel"],
+        end: ["结束回合", "End turn"],
+        history: ["对局记录", "Game log"],
+        actions: ["可执行的动作", "Legal actions"],
+        artLabel: ["导入卡图", "Local art"],
+      };
+      for (const [id, pair] of Object.entries(labels)) $(id).textContent = tr(...pair);
+      const levels = {
+        normal: [tr("普通", "Normal"), tr("纯策略，AI 直接选择动作。", "Policy only. The AI picks moves without search.")],
+        hard: [tr("困难", "Hard"), tr("普通搜索，AI 模拟并比较多个候选动作。", "Standard search. The AI simulates and compares candidate moves.")],
+        legend: [
+          tr("传说", "Legend"),
+          tr("整回合搜索，另用 16 组预测手牌模拟反击。思考时间较长。",
+             "Full-turn search with 16 sampled hands for opponent replies. Expect longer turns."),
+        ],
+      };
+      const difficulty = $("difficulty");
+      function describeLevel() {
+        const [name, description] = levels[difficulty.value];
+        difficulty.title = description + tr(" 难度在新对局生效。", " Applies to new games.");
+        if ($("description")) $("description").textContent = name + " · " + description;
+      }
+      difficulty.onchange = describeLevel;
+      $("elist").dataset.empty = tr(
+        "开局后可在这里查看双方的操作。",
+        "Moves will appear here when the game starts.",
+      );
+      $("seat").ariaLabel = tr("先后手", "Turn order");
+      [tr("随机先后手", "Random order"), tr("我先手", "Play first"), tr("我后手", "Play second")].forEach(
+        (s, i) => $("seat").add(new Option(s, i)),
+      );
+      const CARDS = Object.create(null),
+        artwork = new Map(),
+        locale = tr("zhCN", "enUS");
+      $("artButton").title = tr(
+        "选择有权使用的本地卡图目录，文件按卡牌 ID 命名",
+        "Select your own art folder with images named by card ID",
+      );
+      $("art").onchange = (e) => {
+        for (const url of artwork.values()) URL.revokeObjectURL(url);
+        artwork.clear();
+        const localized = new Set();
+        for (const file of e.target.files) {
+          const match = /^([a-zA-Z0-9_]+)\.(png|webp|jpe?g)$/i.exec(file.name);
+          if (!match || !CARDS[match[1]] || file.size > 8 * 1024 * 1024) continue;
+          const folders = file.webkitRelativePath.split("/").slice(0, -1);
+          if (folders.some((d) => ["enUS", "zhCN"].includes(d) && d !== locale)) continue;
+          if (folders.includes(locale)) localized.add(match[1]);
+          else if (localized.has(match[1])) continue;
+          if (artwork.has(match[1])) URL.revokeObjectURL(artwork.get(match[1]));
+          artwork.set(match[1], URL.createObjectURL(file));
+        }
+        $("artLabel").textContent = tr("卡图 ", "Art ") + artwork.size;
+      };
+      const englishTags = {
+        嘲讽: "Taunt",
+        圣盾: "Divine Shield",
+        冻结: "Frozen",
+        潜行: "Stealth",
+        免疫: "Immune",
+        沉默: "Silenced",
+        风怒: "Windfury",
+        吸血: "Lifesteal",
+        冲锋: "Charge",
+        突袭: "Rush",
+        亡语: "Deathrattle",
+        休眠: "Dormant",
+        地标: "Location",
+        冷却中: "Cooldown",
+      };
+      const tags = (s) =>
+        tr(
+          s,
+          s
+            .split(" ")
+            .map((t) => englishTags[t] || t)
+            .join(" "),
+        );
+      const deckNames = {
+        "Hybrid Warrior": "突牙战",
+        "Blood DK": "血控死骑",
+        "Harold Warlock": "昭示术",
+        "Zee C'Thun Shaman": "克苏恩随从萨",
+        "Void C'Thun DH": "虚空克苏恩瞎",
+        "Zee Shaman": "随从萨",
+        "Mug Shaman": "法术萨",
+        "C'Thun Druid": "克苏恩德",
+        "Burn Mage": "直伤法",
+        "Quest Priest": "任务牧",
+        "Harold C'Thun Warlock": "昭示克苏恩术",
+        "Shadow Priest": "暗牧",
+        "Raza DH": "蟑螂瞎",
+        "Chef Druid": "主厨德",
+        Rafaamlock: "拉法姆术",
+        "Harold Blood DK": "昭示血骑",
+        "Pure Paladin": "纯净骑",
+        "C'Thun Warlock": "克苏恩术",
+        "Thief Priest": "脏牧",
+        "AYAYA Rogue": "艾雅贼",
+        "N'Zoth Rogue": "恩佐斯贼",
+        "Holy Paladin": "圣光骑",
+        "N'Zoth Mech Hunter": "恩佐斯机械猎",
+        "Mill Rogue": "爆牌贼",
+        "Harold Rogue": "昭示贼",
+        "Quest Mage": "任务法",
+        "IMPFERNAL Warlock": "小鬼术",
+        "Egg Priest": "蛋牧",
+        "Vyranoth DK": "威拉诺兹死骑",
+        "Lo'Gosh Warrior": "洛戈什战",
+        "Manastorm Mage": "法力风暴法",
+        "Control Priest": "控制牧",
+        "Yogg Warrior": "尤格萨隆战",
+        "C'Thun Warrior": "克苏恩战",
+      };
+      const deckName = (s) =>
+        tr(
+          s.replace(/^[^#]+?(?= #|$)/, (key) => deckNames[key] || key),
+          s,
+        );
+      const ACT = {
+        PLAY_CARD: tr("打出", "Play"),
+        MINION_ATTACK: tr("随从攻击", "Minion attack"),
+        HERO_ATTACK: tr("英雄攻击", "Hero attack"),
+        HERO_POWER: tr("英雄技能", "Hero Power"),
+        END_TURN: tr("结束回合", "End turn"),
+        CHOOSE: tr("选择", "Choose"),
+        ACTIVATE_LOCATION: tr("使用地标", "Activate location"),
+        PREPARE_CARD: tr("准备", "Prepare"),
+        TRADE_CARD: tr("交易", "Trade"),
+        TRADE: tr("交易", "Trade"),
+        FORGE: tr("锻造", "Forge"),
+        TITAN_ABILITY: tr("泰坦技能", "Titan ability"),
+        CONCEDE: tr("认输", "Concede"),
+        ACTIVATE_OLD_GOD: tr("发动古神技能", "Old God ability"),
+      };
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"]/g,
+          (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m],
+        );
+      const cardName = (id) => CARDS[id]?.n || id;
+      const ref = (id, name) => `<span data-id="${esc(id)}">${esc(CARDS[id]?.n || name || id)}</span>`;
+      const nmH = (c) =>
+        !c
+          ? ""
+          : c.hidden || !c.id
+            ? "?"
+            : `<span data-id="${esc(c.id)}"${c.parts ? ` data-parts="${c.parts.join(",")}"` : ""}>${esc(nm(c))}</span>`;
+      const abil = (list, word) =>
+        (list || [])
+          .map(
+            (a) =>
+              `<span class="ab${a.used ? " on" : ""}" data-id="${esc(a.id)}">${a.used ? "✓" : ""}${esc(cardName(a.id).replace(/^.*的/, ""))}</span>`,
+          )
+          .join("");
+      const nm = (c) => (c ? (c.hidden ? "?" : CARDS[c.id]?.n || c.name || c.id) : "");
+      let S = null,
+        sel = null,
+        cands = null,
+        keep = null,
+        busy = false,
+        lastTurn = null;
+      const who = (a) =>
+        a === S.human
+          ? tr('<span class="wme">我</span>', '<span class="wme">You</span>')
+          : '<span class="wai">AI</span>';
+
+      let SID = sessionStorage.getItem("hm-sid"),
+        DECKS = [];
+      function stuck(e) {
+        $("board").textContent = e.message;
+        $("new").disabled = false;
+      }
+      async function api(path, body) {
+        const r = await fetch("/api/" + path, {
+          method: "POST",
+          headers: { "X-HearthMagician": "play", "Content-Type": "application/json" },
+          body: JSON.stringify({ sid: SID, ...(body || {}) }),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || r.status);
+        return j;
+      }
+      function srcSet() {
+        const m = new Map();
+        for (const a of S.legal || [])
+          if (a.src != null && a.type !== "CHOOSE" && a.type !== "END_TURN") {
+            if (!m.has(a.src)) m.set(a.src, []);
+            m.get(a.src).push(a);
+          }
+        return m;
+      }
+      // A choice between things that are in play (or in my hand) is made there; only the other options are listed in the middle.
+      function onTable() {
+        if (!S?.choice || !S.legal || S.mulligan) return new Set();
+        const me = S.frame.players[S.human - 1],
+          ai = S.frame.players[2 - S.human];
+        const seen = new Set(
+          [me.hero, ai.hero, ...me.board, ...ai.board, ...me.hand]
+            .filter((c) => c && !c.hidden)
+            .map((c) => c.uid),
+        );
+        return new Set(
+          S.choice
+            .map((c) => c.uid)
+            .filter((u) => seen.has(u) && S.legal.some((a) => a.picks?.length === 1 && a.picks[0] === u)),
+        );
+      }
+      function giftHtml(c) {
+        return (c.gifts || [])
+          .map((g) => `<span class="gift" data-id="${esc(g)}">✦${esc(CARDS[g]?.n || g)}</span>`)
+          .join("");
+      }
+      function card(c, cls = "", f = null) {
+        if (!c) return "";
+        if (c.hidden) return `<span class="c back ${cls}">?</span>`;
+        let x = cls;
+        if (f) {
+          if (f.source?.uid === c.uid) x += " src";
+          if (f.target?.uid === c.uid) x += " hit";
+        }
+        if (!f && S?.legal) {
+          if (!cls.includes("option") && onTable().has(c.uid)) x += " tgt";
+          else if (sel === c.uid) x += " sel";
+          else if (cands && stage() === "tgt" && cands.some((a) => a.tgt === c.uid)) x += " tgt";
+          else if (!cands && srcSet().has(c.uid)) x += " can";
+        }
+        const ah =
+          !cls.includes("heroc") && c.atk != null && c.hp != null && (c.atk || c.hp || c.cost == null)
+            ? `<span class="ah">${c.atk}/${c.hp}</span>`
+            : "";
+        return `<span class="c ${x}${c.powered ? " powered" : ""}" data-id="${esc(c.id)}" data-uid="${c.uid}"${c.progress != null ? ` data-prog="${c.progress}"` : ""}${c.parts ? ` data-parts="${c.parts.join(",")}"` : ""}><span class="cost">${c.cost ?? ""}</span>${esc(nm(c))}${ah}${(c.parts || []).map((p) => `<span class="part" data-id="${esc(p)}">${esc(cardName(p))}</span>`).join("")}${abil(c.abilities)}${c.tags ? `<span class="tg">${esc(tags(c.tags))}</span>` : ""}${c.atk == null && c.hp != null && String(c.tags || "").includes("地标") ? `<span class="ah">${tr("耐久 ", "Durability ")}${c.hp}</span>` : ""}${c.progress != null ? `<span class="prog">${c.progress}</span>` : ""}${giftHtml(c)}${c.stored ? `<span class="gift" data-id="${esc(c.stored)}">${tr("施放：", " Cast ")}${esc(CARDS[c.stored]?.n || c.stored)}</span>` : ""}</span>`;
+      }
+      function side(p, mine, f) {
+        const h = p.hero;
+        const hero = `<div class="hero">
+   <b class="${mine ? "wme" : "wai"}">${mine ? tr("我", "You") : "AI"}</b>${card(h, "heroc", f)}
+   ${h.atk ? `<span class="stat">${tr("攻击 ", "Attack ")}<em>${h.atk}</em></span>` : ""}
+   <span class="stat">${tr("生命 ", "Health ")}<em>${h.hp}</em>${p.armor ? ` 护甲 <em>${p.armor}</em>` : ""}</span>
+   <span class="stat">${tr("法力 ", "Mana ")}<em>${p.mana}/${p.max}</em>${p.overload ? ` 过载 <em>${p.overload}</em>` : ""}</span><span class="stat">${tr("牌库 ", "Deck ")}<em>${p.deck}</em></span>
+   ${p.weapon ? `<span class="stat">${tr("武器", "Weapon")}</span>${card(p.weapon, "", f)}` : ""}
+   <span class="stat">${tr("技能", "Power")}</span>${card(p.power, p.powerUsed ? "used" : "", f)}
+   ${(p.secrets || []).length ? `<span class="stat">${tr("奥秘", "Secrets")}</span>${p.secrets.map((c) => card(c, "", f)).join("")}` : ""}
+   ${(p.open || []).map((o) => `<span class="stat">${tr("生效中", "Active")}</span>${card(o.card, "", f)}${o.left != null ? `<span class="stat">${tr("还剩 ", "Remaining ")}<em>${o.left}</em>${tr(" 回合", " turns")}</span>` : o.total ? `<span class="stat">${tr("进度 ", "Progress ")}<em>${o.done}/${o.total}</em></span>` : ""}`).join("")}
+   ${p.cthun ? `<span class="stat">${tr("克苏恩已触发", "C'Thun triggers")}</span>${abil(p.cthun)}` : ""}</div>`;
+        const hand = `<div class="row"><span class="lbl">${tr("手牌", "Hand")}</span>${p.hand.map((c) => card(c, "", f)).join("")}</div>`;
+        const board = `<div class="row"><span class="lbl">${tr("场上", "Board")}</span>${withGaps(
+          p.board.map((c) => card(c, "minion", f)),
+          mine,
+          f,
+        )}</div>`;
+        return `<div class="side ${mine ? "me" : "ai top"}">${board}${hand}${hero}</div>`;
+      }
+      // Choosing how to play a card goes one step at a time, as in the client: what to do with it, where it goes, which option, which target.
+      const FIELDS = [
+        ["type", (a) => a.type],
+        ["pos", (a) => (a.pos >= 0 ? (a.side === 2 ? "e" : "m") + a.pos : "")],
+        ["opt", (a) => (a.side ? 0 : a.choose)],
+      ];
+      function stage() {
+        if (!cands) return null;
+        for (const [name, key] of FIELDS) if (new Set(cands.map(key)).size > 1) return name;
+        return cands.some((a) => a.tgt != null) ? "tgt" : cands.length > 1 ? "other" : null;
+      }
+      function pick(list) {
+        cands = list;
+        if (!stage()) return act(list[0].i);
+        render();
+      }
+      function withGaps(cards, mine, f) {
+        if (f || !S?.legal || stage() !== "pos") return cards.join("");
+        const row = mine ? "m" : "e",
+          open = new Set(cands.map(FIELDS[1][1])),
+          gap = (k) =>
+            open.has(row + k)
+              ? `<span class="gap" data-gap="${row + k}" title="${tr("放在这里", "Place here")}">＋</span>`
+              : "";
+        return cards.map((c, k) => gap(k) + c).join("") + gap(cards.length);
+      }
+      const castText = (l) =>
+        (l || []).map((c) => (c.id ? ref(c.id, c.name) : tr("一个奥秘", "a secret"))).join(tr("、", ", "));
+      const logCasts = (l, turn) => {
+        for (const who of [1, 2]) {
+          const mine = (l || []).filter((c) => c.player === who);
+          if (mine.length)
+            log(
+              `↳ ${who === S.human ? tr("我方", "You") : tr("AI 方", "AI")}${tr("施放：", " cast ")}${castText(mine)}`,
+              turn,
+              "cast",
+            );
+        }
+      };
+      function desc(f) {
+        if (f.action === "CHOOSE") {
+          if (f.mulligan)
+            return `${who(f.actor)} ${tr("换牌", "Mulligan")}${f.kept != null ? `${tr("（保留 ", " (keep ")}${f.kept}${tr(" 张）", ")")}` : ""}`;
+          return `${who(f.actor)} ${tr("选择", "Choose")}${f.target ? " " + nmH(f.target) : ""}${f.source?.id ? `<span style="color:var(--dim)">（${nmH(f.source)}）</span>` : ""}`;
+        }
+        let s = `${who(f.actor)} ${ACT[f.action] || f.action}`;
+        if (f.source)
+          s += ` ${nmH(f.source)}${f.option ? `${tr("（抉择：", " (choice ")}${ref(f.option)}${tr("）", ")")}` : ""}${f.source.stored ? `${tr("（施放：", " (cast ")}${esc(CARDS[f.source.stored]?.n || f.source.stored)}${tr("）", ")")}` : ""}`;
+        if (f.target) s += ` → ${nmH(f.target)}`;
+        return s;
+      }
+      function draw(f, mid, live) {
+        const me = f.players[S.human - 1],
+          ai = f.players[2 - S.human];
+        $("board").innerHTML =
+          side(ai, false, live ? null : f) + `<div id="mid">${mid}</div>` + side(me, true, live ? null : f);
+      }
+      function log(html, turn, cls = "") {
+        if (turn !== lastTurn) {
+          lastTurn = turn;
+          $("elist").insertAdjacentHTML(
+            "beforeend",
+            `<div class="turn">${tr("第 ", "Turn ")}${turn}${tr(" 回合", "")}</div>`,
+          );
+        }
+        $("elist").insertAdjacentHTML("beforeend", `<div class="e ${cls}">${html}</div>`);
+        $("elist").scrollTop = 1e9;
+      }
+      function actionLabel(a) {
+        const people = S.frame.players;
+        const visible = people.flatMap((p) => [
+          p.hero,
+          p.power,
+          p.weapon,
+          ...p.hand,
+          ...p.board,
+          ...p.secrets,
+        ]);
+        const cards = [...visible, ...(S.choice || [])].filter((c) => c && !c.hidden);
+        function name(uid) {
+          const card = cards.find((c) => c.uid === uid);
+          if (!card) return "#" + uid;
+          const owner = people.find((p) => p.board.some((c) => c.uid === uid) || p.hero.uid === uid);
+          const side = owner
+            ? owner === people[S.human - 1]
+              ? tr("我方", "Your ")
+              : tr("敌方", "Enemy ")
+            : "";
+          const zone = people.flatMap((p) => [p.hand, p.board]).find((row) => row.some((c) => c.uid === uid));
+          const index =
+            zone && zone.filter((c) => c.id === card.id).length > 1 ? " #" + (zone.indexOf(card) + 1) : "";
+          return side + nm(card) + index;
+        }
+        if (S.mulligan) {
+          const kept = (a.picks || []).filter((u) => cards.find((c) => c.uid === u)?.id !== "GAME_005");
+          return kept.length
+            ? tr("保留 ", "Keep ") + kept.map(name).join(" · ")
+            : tr("全部换掉", "Replace all");
+        }
+        let label = ACT[a.type] || a.type;
+        if (a.src != null) label += " · " + name(a.src);
+        if (a.opt) label += " · " + cardName(a.opt);
+        if (a.picks?.length) label += " · " + a.picks.map(name).join(" · ");
+        if (a.tgt != null) label += " → " + name(a.tgt);
+        if (a.pos >= 0) label += tr(" · 位置 ", " · Slot ") + (a.pos + 1);
+        return label;
+      }
+      function render() {
+        const f = S.frame;
+        let mid = "";
+        if (S.over || S.conceded) {
+          mid = `<div class="act">${tr("对局结束：", "Game over \u00b7 ")}${S.conceded || S.winner === 3 - S.human ? `<span class="wai">${tr("AI 获胜", "AI wins")}</span>` : S.winner === S.human ? `<span class="wme">${tr("你赢了！", "You win!")}</span>` : tr("平局", "Draw")}</div>`;
+        } else if (S.mulligan && S.legal) {
+          const hand = f.players[S.human - 1].hand.filter((c) => c.id !== "GAME_005");
+          keep ??= new Set(hand.map((c) => c.uid));
+          mid = `<div class="act">${tr("换牌：点击要换掉的牌（划线 = 换掉）", "Select cards to replace. Crossed-out cards will be shuffled back.")}</div><div class="opts">${hand.map((c) => card(c, keep.has(c.uid) ? "" : "off").replace('class="c', 'data-mull="1" class="c')).join("")}</div><div style="margin-top:6px"><button id="mullok">${tr("确认", "Confirm")}</button></div>`;
+        } else if (S.choice && S.legal) {
+          const there = onTable(),
+            rest = S.choice.filter((c) => !there.has(c.uid));
+          mid = `<div class="act">${there.size ? `${tr("选择目标（点", "Select a target ")}${rest.length ? tr("红框，或下面的选项", "outlined in red or choose an option below") : tr("红框", "outlined in red")}${tr("）", "")}` : tr("选择一张", "Choose a card")}</div>${rest.length ? `<div class="opts">${rest.map((c) => card(c, "option").replace('class="c', 'data-pick="1" class="c')).join("")}</div>` : ""}`;
+        } else if (cands && stage() === "type")
+          mid = `<div class="act">${tr("做什么", "Choose an action")}</div><div class="opts">${[...new Set(cands.map((a) => a.type))].map((t) => `<button data-type="${t}">${ACT[t] || t}</button>`).join("")}</div>`;
+        else if (cands && stage() === "pos")
+          mid = `<div class="act">${tr("放在哪里（点场上的 ＋）", "Choose a position by clicking +")}</div>`;
+        else if (cands && stage() === "opt")
+          mid = `<div class="act">${tr("抉择", "Choose one")}</div><div class="opts">${[
+            ...new Map(cands.map((a) => [a.choose, a])).values(),
+          ]
+            .sort((a, b) => a.choose - b.choose)
+            .map(
+              (a) =>
+                `<button data-opt="${a.choose}"${a.opt ? ` data-id="${esc(a.opt)}"` : ""}>${a.opt ? `<b>${esc(cardName(a.opt))}</b><br><small>${(CARDS[a.opt]?.t || "").replace(/\$/g, "")}</small>` : tr("抉择 ", "Option ") + a.choose}</button>`,
+            )
+            .join("")}</div>`;
+        else if (cands && stage() === "other")
+          mid = `<div class="act">${tr("选择方式", "Choose an option")}</div><div class="opts">${cands.map((a) => `<button data-act="${a.i}">${esc(actionLabel(a))}</button>`).join("")}</div>`;
+        else
+          mid = `<div class="act">${S.legal ? (cands ? tr("选择目标（红框）", "Select a target in red") : tr("你的回合", "Your turn")) : tr("AI 思考中…", "AI is thinking\u2026")}</div>`;
+        draw(f, mid, true);
+        $("end").disabled = !S.legal || !S.legal.some((a) => a.type === "END_TURN");
+        $("raw").innerHTML = (S.legal || [])
+          .map(
+            (a) => `<div class="e raw" title="${esc(a.text)}" data-act="${a.i}">${esc(actionLabel(a))}</div>`,
+          )
+          .join("");
+        $("mullok") &&
+          ($("mullok").onclick = () => {
+            const ks = [...keep].sort((a, b) => a - b).join(",");
+            const coin = f.players[S.human - 1].hand.filter((c) => c.id === "GAME_005").map((c) => c.uid);
+            const ok = S.legal.filter(
+              (a) =>
+                a.picks &&
+                a.picks
+                  .filter((u) => !coin.includes(u))
+                  .sort((x, y) => x - y)
+                  .join(",") === ks,
+            );
+            const a = ok.find((a) => coin.every((u) => a.picks.includes(u))) || ok[0];
+            if (!a) return alert(tr("找不到对应的换牌动作", "No matching mulligan found."));
+            act(a.i);
+          });
+      }
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      async function show(state) {
+        $("status").textContent = [state.ai, levels[state.difficulty][0], device].join(" · ");
+        $("concede").disabled = state.over;
+        logCasts(state.casts, S.frame?.turn);
+        for (const f of state.aiFrames || []) {
+          S.frame = f;
+          draw(
+            f,
+            `<div class="act">${desc(f)}</div>` +
+              (f.options && f.actor === S.human
+                ? `<div class="opts">${f.options.map((o) => card(o, (f.picks || []).includes(o.uid) ? "src" : "")).join("")}</div>`
+                : ""),
+            false,
+          );
+          log(desc(f), f.turn);
+          logCasts(f.casts, f.turn);
+          await sleep(f.action === "END_TURN" ? 300 : 900);
+        }
+        Object.assign(S, state);
+        sel = null;
+        cands = null;
+        if (!S.mulligan) keep = null;
+        if (S.over)
+          log(
+            S.winner === S.human
+              ? tr("<b>你赢了</b>", "<b>You win</b>")
+              : S.winner
+                ? tr("<b>AI 获胜</b>", "<b>AI wins</b>")
+                : tr("平局", "Draw"),
+            S.frame.turn,
+          );
+        render();
+      }
+      async function act(i) {
+        if (busy) return;
+        busy = true;
+        const a = S.legal.find((x) => x.i === i);
+        const f = S.frame,
+          by = (u) =>
+            f.players
+              .flatMap((p) => [p.hero, p.power, p.weapon, ...p.hand, ...p.board])
+              .find((c) => c && c.uid === u);
+        const mine = {
+          actor: S.human,
+          action: a.type,
+          source: by(a.src),
+          target: by(a.tgt),
+          mulligan: S.mulligan,
+          kept: a.picks?.length,
+          option: a.opt,
+        };
+        if (S.choice) mine.target = S.choice.find((c) => c.uid === a.picks?.[0]);
+        log(desc(mine), f.turn);
+        S.legal = null;
+        render();
+        try {
+          await show(await api("act", { i, step: S.step }));
+        } catch (e) {
+          alert(e.message);
+          try {
+            const st = await api("state");
+            if (!st.none) await show(st);
+          } catch (x) {
+            stuck(x);
+          }
+        }
+        busy = false;
+      }
+      $("board").addEventListener("click", (e) => {
+        if (!S?.legal || busy) return;
+        const m = e.target.closest("[data-mull]");
+        if (m) {
+          const u = +m.dataset.uid;
+          keep.has(u) ? keep.delete(u) : keep.add(u);
+          return render();
+        }
+        const p = e.target.closest("[data-pick]");
+        if (p) {
+          const a = S.legal.find((a) => a.picks?.length === 1 && a.picks[0] === +p.dataset.uid);
+          return a && act(a.i);
+        }
+        const t = e.target.closest("[data-uid]");
+        if (t && onTable().has(+t.dataset.uid))
+          return act(S.legal.find((a) => a.picks?.length === 1 && a.picks[0] === +t.dataset.uid).i);
+        const b = e.target.closest("[data-act]");
+        if (b) return act(+b.dataset.act);
+        const only = (sel, key, want) => {
+          const d = e.target.closest(sel);
+          if (d && cands) {
+            pick(cands.filter((a) => String(key(a)) === want(d)));
+            return true;
+          }
+        };
+        if (
+          only(
+            "[data-type]",
+            (a) => a.type,
+            (d) => d.dataset.type,
+          ) ||
+          only("[data-gap]", FIELDS[1][1], (d) => d.dataset.gap) ||
+          only(
+            "[data-opt]",
+            (a) => a.choose,
+            (d) => d.dataset.opt,
+          )
+        )
+          return;
+        const c = e.target.closest("[data-uid]");
+        if (!c) return;
+        const u = +c.dataset.uid;
+        if (cands) {
+          const hit = stage() === "tgt" ? cands.filter((a) => a.tgt === u) : [];
+          if (hit.length) return act(hit[0].i);
+          sel = null;
+          cands = null;
+          render();
+        }
+        const list = srcSet().get(u);
+        if (!list) return;
+        sel = u;
+        pick(list);
+      });
+      $("board").addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        sel = null;
+        cands = null;
+        S && !busy && render();
+      });
+      $("cancel").onclick = () => {
+        sel = null;
+        cands = null;
+        S && !busy && render();
+      };
+      $("raw").onclick = (e) => {
+        const d = e.target.closest("[data-act]");
+        if (d && S?.legal) act(+d.dataset.act);
+      };
+      $("end").onclick = () => {
+        const a = S?.legal?.find((a) => a.type === "END_TURN");
+        if (a) act(a.i);
+      };
+      $("new").onclick = async () => {
+        if (busy) return;
+        busy = true;
+
+        if (S && !S.over && !S.conceded && !confirm(tr("放弃当前对局？", "Leave this game?"))) {
+          busy = false;
+          return;
+        }
+        $("elist").textContent = "";
+        lastTurn = null;
+        keep = null;
+        $("board").textContent = tr("发牌中…", "Dealing…");
+        // Mirror (default): the AI gets my deck; a random pick is drawn here so both sides share it.
+        let deck = $("deck").value,
+          aiDeck = $("aideck").value;
+        if (aiDeck === "@mirror") {
+          if (!deck) deck = DECKS[Math.floor(Math.random() * DECKS.length)].label;
+          aiDeck = deck;
+        }
+        try {
+          const st = await api("new", { deck, aiDeck, seat: +$("seat").value, difficulty: difficulty.value });
+          SID = st.sid;
+          sessionStorage.setItem("hm-sid", SID);
+          S = { human: st.human, frame: st.frame, legal: null };
+
+          log(
+            tr("我方", "You") + " · " + esc(deckName(st.humanDeck)) + " / AI · " + esc(deckName(st.aiDeck)),
+            1,
+          );
+          await show(st);
+        } catch (e) {
+          stuck(e);
+        }
+        busy = false;
+      };
+
+      $("concede").onclick = async () => {
+        if (!S || S.over || busy || !confirm(tr("确定认输？", "Concede the game?"))) return;
+        busy = true;
+        try {
+          await api("concede");
+          S.conceded = S.over = true;
+          S.legal = null;
+          $("concede").disabled = true;
+          log(esc(tr("你认输了", "You conceded")), S.frame.turn);
+          render();
+        } catch (e) {
+          alert(e.message);
+        } finally {
+          busy = false;
+        }
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          sel = null;
+          cands = null;
+          S && !busy && render();
+        }
+      });
+
+      let device;
+      async function init() {
+        const [cards, decks, config] = await Promise.all([
+          fetch("/cards.json").then((r) => r.json()), api("decks"), api("config"),
+        ]);
+        device = config.device.toUpperCase();
+        for (const path of config.art) {
+          const [, , folder, id] = path.split("/");
+          if (folder === locale || (folder === "shared" && !artwork.has(id))) artwork.set(id, path);
+        }
+        if (artwork.size) $("artLabel").textContent = tr("卡图 ", "Art ") + artwork.size;
+        $("status").textContent = [config.ai, device].join(" · ");
+        for (const [id, [name]] of Object.entries(levels)) {
+          const option = new Option(name, id);
+          if (id === "legend" && !config.allowLegend) {
+            option.disabled = true;
+            option.text += tr("（模型不支持）", " (unsupported)");
+          }
+          difficulty.add(option);
+        }
+        difficulty.value = params.get("difficulty") || "hard";
+        if (difficulty.selectedIndex < 0 || difficulty.selectedOptions[0].disabled) difficulty.value = "hard";
+        describeLevel();
+        for (const [id, [name, text, cn, translated]] of Object.entries(cards)) {
+          const desc = tr(translated || text, text);
+          CARDS[id] = {
+            n: tr(cn || name, name),
+            t: esc((desc || "").replace(/<[^>]*>|\[x\]|[$#]/g, "").replaceAll("_", " ")).replace(
+              /\n/g,
+              "<br>",
+            ),
+          };
+        }
+        DECKS = decks;
+        $("aideck").add(new Option(tr("镜像对局", "Mirror"), "@mirror"));
+        for (const key of ["deck", "aideck"]) {
+          const select = $(key);
+          select.add(new Option(tr("随机", "Random"), ""));
+          for (const d of decks) select.add(new Option(deckName(d.label), d.label));
+          const fallback =
+            key === "aideck"
+              ? "@mirror"
+              : (decks.find((d) => d.label === "Harold C'Thun Warlock #1") || decks[0]).label;
+          select.value = params.get(key) ?? fallback;
+          if (select.selectedIndex < 0) select.value = fallback;
+        }
+        $("seat").value = params.get("seat") || "0";
+        $("new").disabled = $("start").disabled = false;
+        $("start").onclick = () => $("new").click();
+        if (SID) {
+          const st = await api("state");
+          if (!st.none) {
+            difficulty.value = st.difficulty;
+            describeLevel();
+            log(esc(deckName(st.humanDeck)) + " / AI · " + esc(deckName(st.aiDeck)), st.frame.turn);
+            S = { human: st.human, frame: st.frame };
+            await show(st);
+          }
+        }
+      }
+      init().catch(stuck);
+      const tip = $("tip");
+      document.addEventListener("click", () => {
+        tip.style.display = "none";
+      });
+      document.addEventListener("mouseover", (e) => {
+        const c = e.target.closest("[data-id]");
+        if (!c || !c.dataset.id) {
+          tip.style.display = "none";
+          return;
+        }
+        const id = c.dataset.id,
+          d = CARDS[id] || {};
+        const live = c.dataset.prog != null ? d.t?.replaceAll("@", c.dataset.prog) : d.t;
+        const made = (c.dataset.parts || "")
+          .split(",")
+          .filter(Boolean)
+          .map((p) => `<b>${esc(cardName(p))}</b>：${CARDS[p]?.t || ""}`)
+          .join("<br>");
+
+        const image = artwork.get(id);
+        tip.innerHTML = "<div><b>" + esc(d.n || id) + "</b><br>" + (made || live || "") + "</div>";
+        if (image) {
+          const img = new Image();
+          img.alt = d.n || id;
+          img.onerror = () => img.remove();
+          img.src = image;
+          tip.prepend(img);
+        }
+        tip.style.display = "block";
+      });
+      let pointerX = 0, pointerY = 0;
+      function positionTip() {
+        if (tip.style.display !== "block") return;
+        const w = tip.offsetWidth,
+          h = tip.offsetHeight;
+        tip.style.left =
+          (pointerX + w + 20 > innerWidth ? Math.max(0, pointerX - w - 10) : pointerX + 16) + "px";
+        tip.style.top = Math.max(4, Math.min(innerHeight - h - 4, pointerY - h / 2)) + "px";
+      }
+      // Local images can finish loading after the pointer has stopped moving.
+      new ResizeObserver(positionTip).observe(tip);
+      document.addEventListener("mousemove", (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        positionTip();
+      });
+    </script>
+  </body>
+</html>

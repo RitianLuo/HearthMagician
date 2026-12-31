@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+# Data files are hashed (deck pool sha256 in manifests, resume states and worker reports): check them out
+# byte for byte on every platform, never with CRLF conversion.
+*.json -text
+*.csv -text
+*.txt -text
+*.b64 -text
+*.sha256 -text
+*.pt binary

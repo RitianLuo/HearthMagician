@@ -1,0 +1,60 @@
+BE_009t1 ability repeat next_friendly_spell extra=1 duration=this_turn
+BE_009t2 ability damage character value=10
+BE_009t3 ability transform hand_spells cost_delta=3 retain_original_cost=true
+BE_009t4 ability draw controller filter=spell n=5
+BE_013t1 ability damage all_enemies value=6 upgraded_value=24 random_split=true
+BE_013t2 ability buff random_other_friendly_minions n=2 atk=2 hp=2 upgraded_atk=8 upgraded_hp=8
+BE_013t3 ability damage enemy_minion value=5 upgraded_value=20 lifesteal=true
+BE_013t4 ability summon friendly_board n=2 token=BE_013t5 atk=2 hp=2 upgraded_atk=8 upgraded_hp=8 tag=taunt
+BE_013t5 passive keyword self tag=taunt
+BE_013t6 ability damage enemy_minion value=5 upgraded_value=20 lifesteal=true
+BE_017t3 ability discover deathrattle_minion min_cost=5 | ability summon friendly_board card=discovered ref=1
+BE_017t4 ability trigger_deathrattle other_friendly_minion n=2
+BE_017t5 ability resurrect friendly_minions filter=deathrattle n=4 distinct=true
+BE_017t6 ability grant_deathrattle other_friendly_minion effect=damage value=2 recipients=all_enemy_minions
+BE_784t1 ability force_attack self attacker=all_enemy_minions
+BE_784t2 ability summon friendly_board n=1 random=true min_cost=8 | ability generate controller copy=summoned ref=1
+BE_784t3 ability buff self atk=adjacent_attack_sum hp=adjacent_health_sum
+BE_784t4 ability cost_delta next_friendly_card value=-5
+JAIL_800hp1 aura cost_delta first_friendly_minion_each_turn value=-2 unlock_turn=3
+JAIL_800hp2 passive repeat battlecry per_minions_played=5 extra=1
+JAIL_801t battlecry damage character value=4
+JAIL_803t battlecry freeze enemy_character | battlecry draw controller n=2
+JAIL_805t battlecry damage all_enemy_minions value=2 lifesteal=true
+TLC_817t quest cast_count holy_spell n=6 reward=lifes_breath
+TLC_817t2 quest cast_count shadow_spell n=6 reward=deaths_touch
+TLC_817t3 battlecry summon_copy self | in_hand combine self if=holding_both_halves into=TLC_817t5
+TLC_817t4 deathrattle damage random_enemy value=5 | in_hand combine self if=holding_both_halves into=TLC_817t5
+TLC_817t5 battlecry summon_copy self | deathrattle damage random_enemy value=5
+TLC_630t cast damage character value=2 spellpower=true | cast summon friendly_board n=1 token=grub atk=2 hp=1 tag=rush
+HERO_10bp ability buff own_hero atk=1 duration=this_turn
+HERO_10bp2 ability buff own_hero atk=2 duration=this_turn
+HERO_11bp ability summon friendly_board n=1 atk=1 hp=1 tag=charge duration=this_turn
+HERO_11bp2 ability summon friendly_board n=1 atk=2 hp=1 tag=charge duration=this_turn
+CS1h_001 ability heal character value=2
+CS2_017 ability buff own_hero atk=1 duration=this_turn | ability armor friendly_hero value=1
+CS2_034 ability damage character value=1 spellpower=true
+CS2_049 ability summon friendly_board n=1 random=true filter=totem
+CS2_056 ability draw controller n=1 | ability damage own_hero value=2 spellpower=true
+CS2_083b ability equip controller n=1 atk=1 hp=2
+CS2_101 ability summon friendly_board n=1 token=silver_hand_recruit atk=1 hp=1
+CS2_102 ability armor friendly_hero value=2
+DS1h_292 ability damage enemy_hero value=2 spellpower=true
+HERO_01bp ability armor friendly_hero value=2
+HERO_08bp ability damage character value=1 spellpower=true
+AT_132_DRUID ability buff own_hero atk=2 duration=this_turn | ability armor friendly_hero value=2
+AT_132_HUNTER ability damage enemy_hero value=3 spellpower=true
+AT_132_MAGE ability damage character value=2 spellpower=true
+AT_132_PALADIN ability summon friendly_board n=2 token=silver_hand_recruit atk=1 hp=1
+AT_132_PRIEST ability heal character value=4
+AT_132_ROGUE ability equip controller n=1 atk=2 hp=2
+AT_132_SHAMAN ability choose controller filter=totem | ability summon friendly_board n=1 filter=totem
+AT_132_WARLOCK ability draw controller n=1
+AT_132_WARRIOR ability armor friendly_hero value=4
+EX1_tk33 ability summon friendly_board n=1 atk=6 hp=6
+ICC_831p ability damage character value=3 lifesteal=true spellpower=true
+ICC_830p ability damage character value=2 spellpower=true
+EDR_851p ability summon friendly_board n=script atk=1 hp=1 | ability damage all_enemies value=script random=true spellpower=true
+TLC_513hp ability draw controller n=2 filter=not_started_in_deck
+EDR_850p ability buff hand_beasts random=true n=1 atk=script | ability cost_delta hand_beasts value=script ref=1
+EDR_448p ability transform friendly_minion random=true value=script

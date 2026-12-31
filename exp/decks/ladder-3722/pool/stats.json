@@ -1,0 +1,295 @@
+{
+  "source": "https://www.hsguru.com/meta?format=2&min_games=1000&period=patch_37.2.2",
+  "selection": "per archetype: most-played deck (order_by=total, min_games=50, period=patch_37.2.2, Diamond-Legend)",
+  "fetched": "2026-12-16",
+  "decks": {
+    "Chef Druid": {
+      "deck_games": 12129,
+      "deck_winrate": 58.3,
+      "archetype_winrate": 57.9,
+      "archetype_popularity": "7.8%(67146)"
+    },
+    "Zee Shaman": {
+      "deck_games": 17121,
+      "deck_winrate": 59.1,
+      "archetype_winrate": 57.9,
+      "archetype_popularity": "8.4%(72306)"
+    },
+    "Yogg Warrior": {
+      "deck_games": 6311,
+      "deck_winrate": 57.6,
+      "archetype_winrate": 57.3,
+      "archetype_popularity": "1.1%(9272)"
+    },
+    "Zee C'Thun Shaman": {
+      "deck_games": 11865,
+      "deck_winrate": 57.2,
+      "archetype_winrate": 56.7,
+      "archetype_popularity": "4.0%(34425)"
+    },
+    "Void C'Thun DH": {
+      "deck_games": 4367,
+      "deck_winrate": 58.2,
+      "archetype_winrate": 56.4,
+      "archetype_popularity": "2.2%(18686)"
+    },
+    "C'Thun Druid": {
+      "deck_games": 28673,
+      "deck_winrate": 57.2,
+      "archetype_winrate": 55.9,
+      "archetype_popularity": "26.4%(226759)"
+    },
+    "Unholy DK": {
+      "deck_games": 622,
+      "deck_winrate": 55.3,
+      "archetype_winrate": 55.8,
+      "archetype_popularity": "0.2%(1388)"
+    },
+    "Pirate Warrior": {
+      "deck_games": 413,
+      "deck_winrate": 57.1,
+      "archetype_winrate": 55.6,
+      "archetype_popularity": "0.6%(5345)"
+    },
+    "C'Thun DH": {
+      "deck_games": 355,
+      "deck_winrate": 51.5,
+      "archetype_winrate": 55.2,
+      "archetype_popularity": "0.3%(2563)"
+    },
+    "Quest Priest": {
+      "deck_games": 7050,
+      "deck_winrate": 54.8,
+      "archetype_winrate": 54.5,
+      "archetype_popularity": "7.4%(63385)"
+    },
+    "Pure Paladin": {
+      "deck_games": 1169,
+      "deck_winrate": 55.2,
+      "archetype_winrate": 54.4,
+      "archetype_popularity": "1.0%(8705)"
+    },
+    "Holy Paladin": {
+      "deck_games": 2893,
+      "deck_winrate": 54.7,
+      "archetype_winrate": 53.9,
+      "archetype_popularity": "0.9%(7944)"
+    },
+    "Vyranoth DK": {
+      "deck_games": 2718,
+      "deck_winrate": 53.5,
+      "archetype_winrate": 53.6,
+      "archetype_popularity": "0.5%(4640)"
+    },
+    "Mug Shaman": {
+      "deck_games": 2119,
+      "deck_winrate": 53.3,
+      "archetype_winrate": 53.5,
+      "archetype_popularity": "1.9%(16595)"
+    },
+    "Zoolock": {
+      "deck_games": 1277,
+      "deck_winrate": 54.1,
+      "archetype_winrate": 53.2,
+      "archetype_popularity": "0.5%(4169)"
+    },
+    "Burn Mage": {
+      "deck_games": 2468,
+      "deck_winrate": 54,
+      "archetype_winrate": 52.8,
+      "archetype_popularity": "1.9%(16182)"
+    },
+    "N'Zoth Mech Hunter": {
+      "deck_games": 908,
+      "deck_winrate": 55.9,
+      "archetype_winrate": 52.6,
+      "archetype_popularity": "0.6%(4744)"
+    },
+    "Infinity Paladin": {
+      "deck_games": 1789,
+      "deck_winrate": 55.6,
+      "archetype_winrate": 52.5,
+      "archetype_popularity": "0.5%(4329)"
+    },
+    "Blood DK": {
+      "deck_games": 3142,
+      "deck_winrate": 53.4,
+      "archetype_winrate": 52.2,
+      "archetype_popularity": "2.4%(20231)"
+    },
+    "Harold C'Thun Warlock": {
+      "deck_games": 255,
+      "deck_winrate": 54.1,
+      "archetype_winrate": 52.1,
+      "archetype_popularity": "0.4%(3263)"
+    },
+    "IMPFERNAL Warlock": {
+      "deck_games": 1317,
+      "deck_winrate": 51.5,
+      "archetype_winrate": 52.1,
+      "archetype_popularity": "0.2%(1930)"
+    },
+    "Harold Warlock": {
+      "deck_games": 786,
+      "deck_winrate": 48.2,
+      "archetype_winrate": 51.3,
+      "archetype_popularity": "0.8%(6735)"
+    },
+    "Lo'Gosh Warrior": {
+      "deck_games": 3721,
+      "deck_winrate": 50.2,
+      "archetype_winrate": 51.2,
+      "archetype_popularity": "1.5%(12649)"
+    },
+    "Void Soul DH": {
+      "deck_games": 88,
+      "deck_winrate": 52.3,
+      "archetype_winrate": 51,
+      "archetype_popularity": "0.1%(1284)"
+    },
+    "Harold Shaman": {
+      "deck_games": 744,
+      "deck_winrate": 55.8,
+      "archetype_winrate": 51,
+      "archetype_popularity": "0.3%(2708)"
+    },
+    "Rafaamlock": {
+      "deck_games": 4864,
+      "deck_winrate": 51.8,
+      "archetype_winrate": 50.7,
+      "archetype_popularity": "5.9%(50667)"
+    },
+    "C'Thun Warrior": {
+      "deck_games": 1146,
+      "deck_winrate": 48,
+      "archetype_winrate": 50.5,
+      "archetype_popularity": "0.5%(4239)"
+    },
+    "Harold Blood DK": {
+      "deck_games": 750,
+      "deck_winrate": 52.1,
+      "archetype_winrate": 50.2,
+      "archetype_popularity": "3.6%(30994)"
+    },
+    "C'Thun Warlock": {
+      "deck_games": 301,
+      "deck_winrate": 52.5,
+      "archetype_winrate": 50.2,
+      "archetype_popularity": "0.3%(2480)"
+    },
+    "Quest Mage": {
+      "deck_games": 552,
+      "deck_winrate": 47.3,
+      "archetype_winrate": 49.3,
+      "archetype_popularity": "0.4%(3333)"
+    },
+    "Manastorm Mage": {
+      "deck_games": 360,
+      "deck_winrate": 47.8,
+      "archetype_winrate": 48.9,
+      "archetype_popularity": "0.2%(1826)"
+    },
+    "Raza DH": {
+      "deck_games": 933,
+      "deck_winrate": 50.5,
+      "archetype_winrate": 48.8,
+      "archetype_popularity": "1.0%(8268)"
+    },
+    "AYAYA Rogue": {
+      "deck_games": 2876,
+      "deck_winrate": 52.4,
+      "archetype_winrate": 48.2,
+      "archetype_popularity": "1.8%(15290)"
+    },
+    "Leyline Mage": {
+      "deck_games": 179,
+      "deck_winrate": 43.6,
+      "archetype_winrate": 48,
+      "archetype_popularity": "0.3%(2731)"
+    },
+    "Summoner Mage": {
+      "deck_games": 170,
+      "deck_winrate": 45.3,
+      "archetype_winrate": 47.9,
+      "archetype_popularity": "0.2%(1774)"
+    },
+    "Thief Priest": {
+      "deck_games": 1667,
+      "deck_winrate": 48.1,
+      "archetype_winrate": 47.4,
+      "archetype_popularity": "3.8%(32885)"
+    },
+    "Harold DK": {
+      "deck_games": 180,
+      "deck_winrate": 47.8,
+      "archetype_winrate": 47.1,
+      "archetype_popularity": "0.1%(1008)"
+    },
+    "N'Zoth DH": {
+      "deck_games": 116,
+      "deck_winrate": 51.7,
+      "archetype_winrate": 46.5,
+      "archetype_popularity": "0.2%(1335)"
+    },
+    "C'Thun Priest": {
+      "deck_games": 144,
+      "deck_winrate": 54.2,
+      "archetype_winrate": 46.1,
+      "archetype_popularity": "0.4%(3092)"
+    },
+    "Harold Warrior": {
+      "deck_games": 71,
+      "deck_winrate": 43.7,
+      "archetype_winrate": 45.9,
+      "archetype_popularity": "0.2%(1642)"
+    },
+    "Demon Warlock": {
+      "deck_games": 220,
+      "deck_winrate": 47.3,
+      "archetype_winrate": 45.8,
+      "archetype_popularity": "0.2%(1806)"
+    },
+    "Quest Warrior": {
+      "deck_games": 1307,
+      "deck_winrate": 44.5,
+      "archetype_winrate": 44.5,
+      "archetype_popularity": "0.8%(7284)"
+    },
+    "Harold Rogue": {
+      "deck_games": 351,
+      "deck_winrate": 49.3,
+      "archetype_winrate": 44.4,
+      "archetype_popularity": "0.5%(3984)"
+    },
+    "Mill Rogue": {
+      "deck_games": 1127,
+      "deck_winrate": 47,
+      "archetype_winrate": 43.8,
+      "archetype_popularity": "2.4%(20881)"
+    },
+    "Deathrattle Druid": {
+      "deck_games": 141,
+      "deck_winrate": 46.8,
+      "archetype_winrate": 43.4,
+      "archetype_popularity": "0.8%(6473)"
+    },
+    "N'Zoth Priest": {
+      "deck_games": 369,
+      "deck_winrate": 35.2,
+      "archetype_winrate": 42.8,
+      "archetype_popularity": "0.2%(1551)"
+    },
+    "N'Zoth Rogue": {
+      "deck_games": 1662,
+      "deck_winrate": 45.2,
+      "archetype_winrate": 42.1,
+      "archetype_popularity": "2.0%(16767)"
+    },
+    "Control Priest": {
+      "deck_games": 227,
+      "deck_winrate": 40.1,
+      "archetype_winrate": 41.5,
+      "archetype_popularity": "0.4%(3052)"
+    }
+  }
+}

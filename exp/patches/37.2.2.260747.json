@@ -1,0 +1,5 @@
+{
+  "build": "37.2.2.260747",
+  "source": "https://hearthstone.wiki.gg/wiki/Patch_37.2.2.260747",
+  "changes": {"BE_EVENT_106": {"cost": [4, 5]}}
+}

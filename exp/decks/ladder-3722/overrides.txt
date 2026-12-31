@@ -1,0 +1,107 @@
+AT_004 cast damage minion value=2 spellpower=true spellpower_multiplier=2
+CATA_570 battlecry draw controller n=1 | battlecry cost_delta drawn ref=1 value=-10 | battlecry repeat self effects=1,2 budget=excess_discount
+JAIL_225 cast damage minion value=3 spellpower=true | cast shuffle own_deck if=target_dies copy=target cost=2
+BE_000 passive keyword both_players tag=lifesteal
+BE_327 passive decipher self turns=script
+BE_EVENT_105 battlecry spin wheel_of_yogg_saron if=played_old_god
+BOT_906 passive keyword self tag=magnetic
+CAP_004a,JAIL_442a,JAIL_452a,JAIL_455a,JAIL_461a passive choose_side friendly_board
+CAP_004b,JAIL_442b,JAIL_452b,JAIL_455b,JAIL_461b passive choose_side enemy_board
+CAP_405tb1,CAP_405tb1b ability resolve trial turns=0
+CAP_405tb2,CAP_405tb2b ability resolve trial turns=1
+CAP_405tb3 ability resolve trial turns=script
+CAP_405tb3b ability resolve trial turns=4
+CATA_616 passive cost_delta self value=negative_last_played_cost
+CORE_CFM_670 passive randomize_targets all
+CORE_EX1_287 secret counter enemy_spell
+CORE_RLK_506 battlecry spend controller filter=corpse max=6 | battlecry summon friendly_board n=spent ref=1 atk=1 hp=3 tag=taunt
+CORE_SCH_605 on_attack damage adjacent_minions value=attack
+CORE_WON_145 battlecry open_pack controller filter=standard | battlecry play pack_cards ref=1
+DINO_407 while_in_hand transform self into=last_opponent_minion atk=3 hp=4
+EDR_031 end_turn play own_deck n=3 from=top
+EDR_227 deathrattle imbue hero_power
+EDR_451 battlecry imbue hero_power | deathrattle imbue hero_power
+EDR_469 passive keyword self tag=dormant | after_hero_power awaken self
+EDR_489 battlecry pay_health next_card payer=opponent max=10
+EDR_517A ability keep spell
+EDR_526 battlecry restrict_play enemy_hand random=true n=script per=times_played turns=1
+EDR_800,END_001 battlecry imbue hero_power
+EDR_810t end_turn steal lowest_health_enemy stat=health value=script
+EDR_818t start_turn combine friendly_beetles into=nythendra
+JAIL_500 cast replay other_cards_played_this_turn prefer=enemy | cast end_turn controller
+JAIL_703 deathrattle unlock_emote controller tag=sorry
+JAIL_887t2 end_turn play discarded n=1 source=zuramat
+MEND_040 passive keyword self tag=dormant | board_full awaken self
+MEND_505t3 cast amplify_effect leylines value=2 duration=this_game
+TIME_000ta ability do_nothing controller
+TIME_032 battlecry draw controller n=2 filter=highest_cost | battlecry draw opponent n=2 filter=lowest_cost from=own_deck
+TIME_061 battlecry reverse own_deck
+TIME_063 passive keyword self tag=dormant turns=5 | after_play advance self value=1 filter=newest_expansion
+TIME_442 battlecry dormant enemy_minion turns=10000 | deathrattle awaken previous ref=1
+TLC_250 battlecry prevent_heal enemy_hero duration=until_next_turn
+TLC_452t29 battlecry destroy all_other_minions
+TLC_821 after_heal force_attack healed_enemy if=enemy_healed
+TSC_219 passive colossal self n=4 | start_turn amplify_damage xhilag_stalks value=1
+
+BE_004p ability resolve_components hero_power source=assembly
+JAIL_504t3p cast resolve_components potion n=2 source=ingredients
+TLC_100t1,TLC_100t2,TLC_100t3 activate resolve_components location source=crafted
+
+CATA_190p ability buff own_hero atk=5 duration=this_turn
+EX1_178b ability buff self atk=5
+UNG_999t14 ability buff adapted_minion atk=1 hp=1
+UNG_999t3 ability buff adapted_minion atk=3
+
+EDR_014 battlecry force_attack enemy_minion n=2 random=true if=self_cost_at_most_3
+TID_712 passive colossal self n=2 | on_attack redirect_attack friendly_hands if=control_hand
+BE_722 deathrattle generate controller n=2 cost=0 | deathrattle trigger script filter=hero_power
+DINO_402 cast set friendly_minion atk=1 hp=1 filter=minion exclude=legendary | cast fill friendly_minion
+DINO_410t5 deathrattle summon friendly_board n=1 atk=20 hp=20
+
+JAIL_EVENT_101hp ability damage random_enemy value=2 | whenever_you refresh hero_power filter=demon
+TIME_020t3 cast summon opponent n=1 tribe=demon atk=2 hp=1 | deathrattle draw controller n=1 source=summoned ref=1 | deathrattle shuffle own_deck token=next_portal source=summoned ref=1
+TIME_020t4 cast summon opponent n=1 tribe=demon atk=3 hp=1 | deathrattle draw controller n=1 source=summoned ref=1 | deathrattle shuffle own_deck token=next_portal source=summoned ref=1
+TIME_020t5 cast summon opponent n=1 tribe=demon atk=4 hp=1 | deathrattle retrieve controller n=1 to=hand until=4_argus_demons_killed source=summoned ref=1
+TIME_020t3t,TIME_020t4t deathrattle draw opponent n=1 | deathrattle shuffle enemy_deck n=1 token=next_portal
+TIME_020t5t deathrattle retrieve opponent n=1 to=hand until=4_argus_demons_killed
+TLC_460t after_you play unchosen source=discovered | after_you lose self value=1
+CATA_305 end_turn buff self hp=3 filter=undamaged
+CORE_ULD_133 end_turn draw controller n=1 if=if condition_terms=you,have,any,unspent,mana
+CORE_GVG_103 start_turn buff self atk=1 upgrades=each_turn
+JAIL_883 end_turn buff self tag=reborn upgrades=each_turn
+TLC_232 next_turn_start summon friendly_board n=3 atk=2 hp=1
+DINO_405 end_turn buff friendly_minions atk=2 hp=2 duration=next_turn
+TIME_024 next_turn_start set_stats self atk=infinite
+TIME_102 battlecry generate controller n=1 random=true filter=minion cost=8 | start_turn cost_delta generated value=-1 ref=1
+CATA_566 battlecry choose chosen_hand_card | start_turn cost_delta chosen_hand_card value=-1 ref=1
+TIME_706 battlecry replace hand | end_turn swap hand ref=1
+TIME_EVENT_300 deathrattle summon friendly_board n=1 atk=0 hp=7 | start_turn destroy all_minions source=summoned ref=1
+TLC_253 passive keyword self tag=dormant | start_turn buff self atk=2 hp=2 dormant=true | start_turn awaken self random=true
+EDR_979 passive keyword self tag=dormant turns=2 | end_turn armor controller value=3 dormant=true | end_turn draw controller n=1 dormant=true
+BE_999 start_turn force_attack random_enemy attacker=self upgrades=each_turn
+
+CATA_556 battlecry generate controller n=1 random=true filter=dragon max_cost=3
+CORE_EX1_014 battlecry generate opponent n=2 filter=spell cost=1
+EDR_848 cast heal character value=6 | cast generate controller n=3 random=true filter=spell class=druid
+FIR_927 battlecry discover controller n=1 cost=5 | next_turn_start gain_crystal controller value=1 duration=this_turn
+TLC_482 battlecry summon friendly_board n=2 atk=2 hp=1 | kindred trigger_deathrattle previous ref=1
+JAIL_462 battlecry draw controller n=2 | battlecry keyword self tag=charge if=if condition_terms=they,re,both,minions ref=1
+CAP_101 cast damage random_enemy value=2 spellpower=true | cast give hand n=1 filter=pirate effect=damage duration=this_turn
+EDR_527 battlecry fill_hand controller from=enemy_deck copy=true | battlecry cost_delta generated value=-3 ref=1
+CORE_BT_201 deathrattle damage all_enemies value=attack random_split=true
+BE_555 cast discover spell n=1 | cast cost_delta discovered value=-8 ref=1 | cast repeat self effects=1,2 budget=excess_discount
+CATA_897 battlecry discard chosen_hand_card n=1 | deathrattle retrieve controller n=1 to=hand ref=1 | deathrattle cost_delta previous value=-1 ref=2
+END_010a cast set_stats all_other_minions atk=1
+END_010b cast set_stats all_other_minions hp=1
+BE_114 cast assemble minion | cast cost_delta previous value=-2 ref=1
+BE_851 battlecry assemble minion filter=beast
+CATA_301 activate convert next_heal from=heal to=damage duration=this_turn
+TLC_819 passive keyword self tag=lifesteal | passive set_cost self value=1 if=cast_holy_and_shadow_spell_this_turn
+JAIL_201 choose_one buff friendly_hero atk=2 duration=this_turn branch=1 | choose_one generate controller n=1 random=true class=druid branch=2
+JAIL_201b cast generate controller n=1 random=true class=druid
+JAIL_458t1 after_hero_attack freeze random_other_enemies n=2 | after_hero_attack choose controller effect=elemental_ammunition
+JAIL_458t2 after_hero_attack damage all_enemies value=1 | after_hero_attack choose controller effect=elemental_ammunition
+JAIL_458t3 after_hero_attack summon friendly_board n=1 random=true filter=minion cost=3 | after_hero_attack keyword previous tag=taunt ref=1 | after_hero_attack choose controller effect=elemental_ammunition
+JAIL_458t4 after_hero_attack generate controller n=1 random=true filter=battlecry_minion | after_hero_attack cost_delta previous value=-2 ref=1 | after_hero_attack choose controller effect=elemental_ammunition
+FIR_908 battlecry buff friendly_minion atk=1 hp=2 filter=minion tag=rush if=used_hero_power_this_turn
+FIR_777 battlecry buff self atk=3 hp=3 if=used_hero_power_this_turn
