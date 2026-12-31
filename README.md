@@ -121,6 +121,18 @@ python -m venv .venv
 
 ### 自弈训练
 
+**从 `ema1301` 续训**　按[权重指南](docs/weights.md)将发布权重放到 `weights/ema1301.pt` 并构建模拟器。需要支持 BF16 的 NVIDIA 显卡和 CUDA 版 PyTorch。单卡和多卡共用[同一份配方](training/ema1301.yaml)，在仓库根目录运行。
+
+| 系统 | 命令 |
+| --- | --- |
+| Linux · 单卡 | `.venv/bin/python training/run.py training/ema1301.yaml` |
+| Linux · 4 卡 | `.venv/bin/python training/run.py training/ema1301.yaml --gpus 4` |
+| Windows · 单卡 | `.\.venv\Scripts\python.exe training/run.py training/ema1301.yaml` |
+
+默认从第 1302 轮开始训练 40 轮。Linux [单机多卡](training/README.md#单机多卡训练)使用 PyTorch DDP 和 NCCL。单卡和 2、4、8 卡每轮合计 4,096 局，3 卡每轮 4,092 局。模型沿用原有的 EMA，优化器和[历史对手池](training/README.md#从-ema1301-续训)从零建立。
+
+每轮在 `runs/ema1301/ppo/` 下保存两份带轮数的权重。以默认的最后一轮为例，`iter-1341.pt` 是第 1341 轮的原始权重，`ema-1341.pt` 是截至该轮的 EMA 权重。训练结束后，最后一轮的原始权重与 `ema1301` 换边对战。
+
 [训练入口](training/run.py)默认读取 [demo.yaml](training/demo.yaml)。复制配置并修改 `out` 后，运行 `python training/run.py training/my-run.yaml`。`device` 可改为 `cuda`，将 `decks` 改为 [top](exp/decks/ladder-3722/top/decks.json) 或 [mix-20261228b](exp/decks/ladder-3722/mix-20261228b/decks.json)，即可切换到 12 套或 70 套构筑的牌池。
 
 [训练配方与实验结果](training/README.md) · [自定义换牌原型分布](training/README.md#自定义换牌原型分布) · [模型如何学会蟑螂瞎的连招](training/README.md#模型如何学会蟑螂瞎的连招)

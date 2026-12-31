@@ -1,0 +1,99 @@
+# PPO continuation from the published ema1301.pt. On Linux, e.g. --gpus 4.
+device: cuda
+decks: mix-20261228b
+out: runs/ema1301
+init: &start weights/ema1301.pt
+
+ppo:
+  start_iter: 1302
+  iterations: 40
+  ema_init: *start
+  ema_decay: 0.98
+  ema_keep_every: 1         # Keep ema-NNNN.pt alongside iter-NNNN.pt every round.
+  seed: 1224
+  first: 68762302            # First deal at round 1302 is 71426750.
+  rollout_seeds: 2048        # Global. Two games per seed across all GPUs.
+  workers: 128               # Single-GPU sampling settings.
+  rollout_procs: 4
+  encode_procs: 2
+  single_copy_pack: true
+  bf16: true
+  release_gpu_cache: true
+  keep_raw_rollouts: 2
+  drop_old_rollouts: true
+  keep_states: 2
+
+  # No search or teacher during self-play.
+  rollout_k: 1
+  lethal_k: 0
+  mull_mode: policy
+  mull_teacher_iters: 0
+  deck_weights: training/deck-sampling-focus.json
+  mirror_share: 0.1
+  mull_hide: 0.1
+
+  # Empty until the first local snapshot (round 1320).
+  pool_from_init: false
+  self_weight: 0.75
+  pool_weight: 0.25
+  pool_size: 6
+  pool_recent: 0
+  pool_every: 20
+  pool_newest: true
+  pool_rate_decay: 0.9
+
+  batch_mode: decisions
+  decision_shuffle: games
+  batch_decisions: 8192      # Global target per optimizer step.
+  accumulate: 8              # Single-GPU value. The launcher divides it by the GPU count.
+  update_epochs: 1
+  gamma: 1
+  gae_lambda: 0.99
+  clip: 0.2
+  target_kl: 0.05
+  entropy_coef: 0.01
+  vf_coef: 1
+  lr: 0.0000075
+  lr_min_frac: 1
+  weight_decay: [0.001, 0.001, 0.01, 0.05]
+  uniform_kl_coef: 0.0003
+  uniform_kl_coef_mull: 0.003
+  uniform_kl_coef_choice: 0.003
+  uniform_kl_coef_mode: 0.003
+
+  value_menu: true
+  card_options: true
+  effect_labels: 11
+  delta6_aux_weight: 0.1
+  delta6_item_weights: "0.5,2,1,2,3,2,0.5,0.7,0.5,0.8,3"
+  rules_aux_weight: 0.1
+  hand_aux_weight: 0.05
+  reply_aux_weight: 0.05
+  mull_head_lr_mult: 1
+  mull_deck_lr_mult: 66.66666666666667  # Archetype table LR = 0.0005.
+  placement_rule: 6
+  slot_own_update: true
+  slot_lr_mult: 2
+  slot_epochs: 20
+  slot_batch: 8192
+  slot_kl: 0.05
+  slot_halve_below: 5
+
+# Per GPU on the 4 x RTX 4090 training host. Only used with --gpus > 1.
+ddp:
+  workers: 256
+  rollout_procs: 6
+  inference_servers: 3
+  encode_procs: 8
+  overlap_rollouts: 1
+
+# Paired policy-only games on one GPU after all training ranks exit.
+evaluation:
+  first: 231000000
+  seeds: 512
+  workers: 128
+  procs: 4
+  rollout_k: 1
+  lethal_ms: 0
+  placement_rule: 6
+  opp_placement_rule: 6

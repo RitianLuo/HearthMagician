@@ -121,6 +121,18 @@ The input and search checks should print `all ok` and `"passed":true`, respectiv
 
 ### Self-play training
 
+**Continue training from `ema1301`**　Follow the [weights guide](docs/weights.en.md) to save the checkpoint as `weights/ema1301.pt` and build the simulator. You need BF16-capable NVIDIA GPUs and PyTorch with CUDA support. Use the [same recipe](training/ema1301.yaml) for one or more GPUs. Run one of these commands from the repository root.
+
+| System | Command |
+| --- | --- |
+| Linux · 1 GPU | `.venv/bin/python training/run.py training/ema1301.yaml` |
+| Linux · 4 GPUs | `.venv/bin/python training/run.py training/ema1301.yaml --gpus 4` |
+| Windows · 1 GPU | `.\.venv\Scripts\python.exe training/run.py training/ema1301.yaml` |
+
+Training starts at round 1302 and runs for 40 rounds by default. On Linux, [multi-GPU training](training/README.md#单机多卡训练) uses PyTorch DDP and NCCL on one machine. Each round totals 4,096 games on 1, 2, 4 or 8 GPUs and 4,092 games on 3 GPUs. Training continues the running EMA with a fresh optimizer and an empty [opponent pool](training/README.md#从-ema1301-续训).
+
+Each round saves two numbered checkpoints in `runs/ema1301/ppo/`. For example, the default run ends with `iter-1341.pt` (raw weights at round 1341) and `ema-1341.pt` (EMA through round 1341). The launcher evaluates the final raw checkpoint against `ema1301` with sides swapped.
+
 [The launcher](training/run.py) reads [demo.yaml](training/demo.yaml) by default. Copy it to `training/my-run.yaml`, set `out` to a new directory and run `python training/run.py training/my-run.yaml`. Set `device` to `cuda` for GPU training. To change the deck pool, set `decks` to [top](exp/decks/ladder-3722/top/decks.json) (12 lists) or [mix-20261228b](exp/decks/ladder-3722/mix-20261228b/decks.json) (70 lists).
 
 In Chinese · [Recipes and experiments](training/README.md) · [Custom mulligan priors](training/README.md#自定义换牌原型分布) · [Teaching the Raza DH combo](training/README.md#模型如何学会蟑螂瞎的连招)
