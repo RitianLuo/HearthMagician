@@ -10,7 +10,7 @@ HearthMagician is a Hearthstone AI for Standard, built on [HearthPilot](https://
 
 We train the policy with **pure self-play PPO**, using **no human game replays and no search during training**. At inference time, the AI can compare full-turn plans, predict the opponent’s hand and simulate their replies.
 
-**Consumer GPUs can run the training pipeline.** We ran all [1,301 rounds of continued training](training/README.md#训练硬件与用时) on either 3 × RTX 5090 or 4 × RTX 4090 GPUs.
+**The entire model has just 20.72 million parameters.** A single Transformer jointly learns action selection, value estimation, minion positioning, mulligan decisions, and opponent hand prediction. Training is feasible on consumer GPUs. We completed all [1,301 rounds of continued training](training/README.md#训练硬件与用时) using either 3 × RTX 5090 or 4 × RTX 4090 GPUs.
 
 **On the China Standard ladder, Chef Druid opened with 50 consecutive wins and reached Legend from Bronze 10 with a 90% win rate. Harold C’Thun Warlock finished the season in the Top 50 at Legend #47.**
 
