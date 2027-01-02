@@ -37,6 +37,8 @@ On December 26, 2026, both accounts climbed from Bronze 10 to Legend with `raw55
 
 From Bronze 10 to **Legend #47**, the new account went **353–186 (65.5%)** over 539 games. In the final 187 games, `ema1301` used full-turn search and 16 sampled hands for opponent replies, going **109–78 (58.3%)**.
 
+On the climb from the Top 500 to a season finish at Legend #47, we went **28–12 (70.0%)** in 40 Warlock vs. Warlock games. [Win rates by opponent class (Chinese)](docs/ladder.md#术士分职业胜率)
+
 <p align="center">
   <img src="assets/legend-47.png" alt="Harold C’Thun Warlock beats Mage to climb from Legend #55 to #47" width="600"><br>
   <em>December 31, 2026 · China Standard ladder · Season finish at Legend #47</em>

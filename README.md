@@ -37,6 +37,8 @@ HearthMagician 是基于 [HearthPilot](https://github.com/AmazingAmbudance/Heart
 
 新号从青铜 10 打到**传说第 47 名**，共 539 局，**353 胜 186 负（65.5%）**。最后 187 局使用 `ema1301`，开启整回合搜索和 16 组手牌反击搜索，取得 **109 胜 78 负（58.3%）**。
 
+从前 500 冲到结算第 47 名，术士内战共 40 局，**28 胜 12 负（70.0%）**。[完整分职业胜率表](docs/ladder.md#术士分职业胜率)
+
 <p align="center">
   <img src="assets/legend-47.png" alt="昭示克苏恩术战胜法师，从传说第 55 名升至第 47 名" width="600"><br>
   <em>2026 年 12 月 31 日 · 国服标准天梯结算第 47 名</em>
